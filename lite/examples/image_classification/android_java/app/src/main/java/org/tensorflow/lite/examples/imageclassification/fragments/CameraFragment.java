@@ -37,6 +37,8 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import com.google.common.util.concurrent.ListenableFuture;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -46,12 +48,24 @@ import java.util.concurrent.Executors;
 import org.tensorflow.lite.examples.imageclassification.ImageClassifierHelper;
 import org.tensorflow.lite.examples.imageclassification.R;
 import org.tensorflow.lite.examples.imageclassification.databinding.FragmentCameraBinding;
+import org.tensorflow.lite.support.common.FileUtil;
+import org.tensorflow.lite.support.label.Category;
 import org.tensorflow.lite.task.vision.classifier.Classifications;
 
 /** Fragment for displaying and controlling the device camera and other UI */
 public class CameraFragment extends Fragment
         implements ImageClassifierHelper.ClassifierListener {
     private static final String TAG = "Image Classifier";
+
+    private List<String> customLabels = null;
+
+    // CHANGED: lazy-load labels.txt once
+    private List<String> getCustomLabels() throws IOException {
+        if (customLabels == null) {
+            customLabels = FileUtil.loadLabels(requireContext(), "labels.txt");
+        }
+        return customLabels;
+    }
 
     private FragmentCameraBinding fragmentCameraBinding;
     private ImageClassifierHelper imageClassifierHelper;
@@ -358,7 +372,37 @@ public class CameraFragment extends Fragment
     @Override
     public void onResults(List<Classifications> results, long inferenceTime) {
         requireActivity().runOnUiThread(() -> {
-            classificationResultsAdapter.updateResults(results.get(0).getCategories());
+            // CHANGED: Map category index -> label from labels.txt so you don't see "1..5"
+            List<Category> categoriesToShow = results.get(0).getCategories();
+
+            try {
+                List<String> labels = getCustomLabels();
+                List<Category> mappedCategories = new ArrayList<>();
+
+                for (Category c : categoriesToShow) {
+                    int idx = c.getIndex();
+                    String fixedLabel = (idx >= 0 && idx < labels.size())
+                            ? labels.get(idx)
+                            : c.getLabel(); // fallback
+
+                    // CHANGED: create a new Category with the correct label for UI
+                    mappedCategories.add(Category.create(
+                            fixedLabel,      // label
+                            fixedLabel,      // displayName
+                            c.getScore(),    // score
+                            idx              // index
+                    ));
+                }
+
+                categoriesToShow = mappedCategories;
+            } catch (IOException e) {
+                // CHANGED: If labels.txt can't be read, fallback to model labels
+                Log.w(TAG, "Could not load labels.txt from assets; using model labels.", e);
+            }
+
+            // CHANGED: pass mapped categories to the adapter
+            classificationResultsAdapter.updateResults(categoriesToShow);
+
             fragmentCameraBinding.bottomSheetLayout.inferenceTimeVal
                     .setText(String.format(Locale.US, "%d ms", inferenceTime));
         });

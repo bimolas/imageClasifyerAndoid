@@ -21,11 +21,14 @@ import android.graphics.Bitmap;
 import android.os.SystemClock;
 import android.util.Log;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import org.tensorflow.lite.gpu.CompatibilityList;
+import org.tensorflow.lite.support.common.FileUtil;
 import org.tensorflow.lite.support.image.ImageProcessor;
 import org.tensorflow.lite.support.image.TensorImage;
 import org.tensorflow.lite.support.image.ops.Rot90Op;
+import org.tensorflow.lite.support.label.Category;
 import org.tensorflow.lite.task.core.BaseOptions;
 import org.tensorflow.lite.task.vision.classifier.Classifications;
 import org.tensorflow.lite.task.vision.classifier.ImageClassifier;
@@ -33,6 +36,7 @@ import org.tensorflow.lite.task.vision.classifier.ImageClassifier;
 /** Helper class for wrapping Image Classification actions */
 public class ImageClassifierHelper {
     private static final String TAG = "ImageClassifierHelper";
+    private List<String> customLabels = null;
     private static final int DELEGATE_CPU = 0;
     private static final int DELEGATE_GPU = 1;
     private static final int DELEGATE_NNAPI = 2;
@@ -40,6 +44,7 @@ public class ImageClassifierHelper {
     private static final int MODEL_EFFICIENTNETV0 = 1;
     private static final int MODEL_EFFICIENTNETV1 = 2;
     private static final int MODEL_EFFICIENTNETV2 = 3;
+    private static final int MODEL_CUSTOM = 4;
 
     private float threshold;
     private int numThreads;
@@ -142,6 +147,10 @@ public class ImageClassifierHelper {
 
         String modelName;
         switch (currentModel) {
+
+            case MODEL_CUSTOM: // Add this case
+                modelName = "model.tflite";
+                break;
             case MODEL_MOBILENETV1:
                 modelName = "mobilenetv1.tflite";
                 break;
@@ -176,29 +185,43 @@ public class ImageClassifierHelper {
             setupImageClassifier();
         }
 
-        // Inference time is the difference between the system time at the start
-        // and finish of the process
         long inferenceTime = SystemClock.uptimeMillis();
 
-        // Create preprocessor for the image.
-        // See https://www.tensorflow.org/lite/inference_with_metadata/
-        //            lite_support#imageprocessor_architecture
         ImageProcessor imageProcessor =
                 new ImageProcessor.Builder().add(new Rot90Op(-imageRotation / 90)).build();
 
-        // Preprocess the image and convert it into a TensorImage for classification.
         TensorImage tensorImage =
                 imageProcessor.process(TensorImage.fromBitmap(image));
 
-        // Classify the input image
-        imageClassifier.classify(tensorImage);
-
+        // CHANGED: Run inference once and keep the original results unchanged
         List<Classifications> result = imageClassifier.classify(tensorImage);
 
         inferenceTime = SystemClock.uptimeMillis() - inferenceTime;
+
+        // CHANGED: Do NOT attempt to call Classifications.create(...) (not public in your version)
+        // Instead, map labels for display using labels.txt and Category index.
+        try {
+            List<String> labels = getCustomLabels();
+
+            if (result != null && !result.isEmpty()) {
+                for (Category c : result.get(0).getCategories()) {
+                    int idx = c.getIndex();
+                    String fixedLabel = (idx >= 0 && idx < labels.size())
+                            ? labels.get(idx)
+                            : c.getLabel();
+
+                    // CHANGED: This is the label you should show in your UI
+                    Log.d(TAG, "Mapped result: " + fixedLabel + " score=" + c.getScore());
+                }
+            }
+        } catch (IOException e) {
+            // CHANGED: If labels can't load, just continue with model-provided labels
+            Log.w(TAG, "Could not load labels.txt from assets; can't map labels.", e);
+        }
+
+        // Keep existing callback (no interface changes)
         imageClassifierListener.onResults(result, inferenceTime);
     }
-
     public void clearImageClassifier() {
         imageClassifier = null;
     }
@@ -208,5 +231,13 @@ public class ImageClassifierHelper {
         void onError(String error);
 
         void onResults(List<Classifications> results, long inferenceTime);
+    }
+
+    private List<String> getCustomLabels() throws IOException {
+        if (customLabels == null) {
+            // CHANGED: labels.txt must be located at app/src/main/assets/labels.txt
+            customLabels = FileUtil.loadLabels(context, "labels.txt");
+        }
+        return customLabels;
     }
 }
