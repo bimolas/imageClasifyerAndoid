@@ -17,6 +17,7 @@
 package org.tensorflow.lite.examples.imageclassification
 
 import android.os.Build
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import org.tensorflow.lite.examples.imageclassification.databinding.ActivityMainBinding
@@ -28,6 +29,39 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         activityMainBinding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(activityMainBinding.root)
+
+        // Set up the custom toolbar (no default action bar title)
+        setSupportActionBar(activityMainBinding.toolbar)
+        supportActionBar?.setDisplayShowTitleEnabled(false)
+
+        // Hamburger click — placeholder for drawer / menu
+        activityMainBinding.btnHamburger.setOnClickListener {
+            Toast.makeText(this, "Menu coming soon", Toast.LENGTH_SHORT).show()
+        }
+
+        // Avatar click — placeholder for profile screen
+        activityMainBinding.ivAvatar.setOnClickListener {
+            Toast.makeText(this, "Profile coming soon", Toast.LENGTH_SHORT).show()
+        }
+
+        // Bottom navigation — Scan is the default active tab
+        activityMainBinding.bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_scan -> {
+                    // Already on scan / camera screen — no-op
+                    true
+                }
+                R.id.nav_history -> {
+                    Toast.makeText(this, "History coming soon", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.nav_settings -> {
+                    Toast.makeText(this, "Settings coming soon", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                else -> false
+            }
+        }
     }
 
     override fun onBackPressed() {

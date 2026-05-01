@@ -49,4 +49,23 @@
         <item>EfficientNet Lite1</item>
         <item>EfficientNet Lite2</item>
     </string-array>
+    <!-- LENS.AI bottom navigation labels -->
+    <string name="nav_scan">SCAN</string>
+    <string name="nav_history">HISTORY</string>
+    <string name="nav_settings">SETTINGS</string>
+
+    <!-- LENS.AI result card labels -->
+    <string name="label_target_locked">TARGET LOCKED</string>
+    <string name="label_target_name">Coffee Mug</string>
+    <string name="label_confidence">Confidence</string>
+    <string name="label_confidence_value">98%</string>
+    <string name="label_latency">Latency</string>
+    <string name="label_latency_value">27ms</string>
+    <string name="label_tag_ceramic">CERAMIC</string>
+    <string name="label_tag_indoor">INDOOR</string>
+    <string name="label_details">Details</string>
+    <string name="cd_hamburger_menu">Open navigation menu</string>
+    <string name="cd_user_avatar">User profile</string>
+    <string name="cd_pause_scan">Pause scan</string>
+    <string name="cd_scan_frame">Scan target frame</string>
 </resources>

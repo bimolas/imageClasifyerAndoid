@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom navigation item color: blue when selected, gray otherwise -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:color="@color/lensai_blue_accent"
+        android:state_checked="true" />
+    <item android:color="@color/lensai_text_label" />
+</selector>
