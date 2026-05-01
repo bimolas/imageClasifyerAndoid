@@ -2,7 +2,7 @@
 <!-- Bottom navigation item color: blue when selected, gray otherwise -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:color="#2979FF"
+        android:color="@color/lensai_blue_accent"
         android:state_checked="true" />
-    <item android:color="#5A7080" />
+    <item android:color="@color/lensai_text_label" />
 </selector>

@@ -243,7 +243,7 @@ class CameraFragment : Fragment(), ImageClassifierHelper.ClassifierListener {
                 ?.maxByOrNull { it.score }
 
             if (topCategory != null) {
-                // Update target name (capitalise first letter of each word)
+                // Update target name (capitalize first letter of each word)
                 sheet.tvTargetName.text = topCategory.label
                     .split(" ")
                     .joinToString(" ") { word ->
