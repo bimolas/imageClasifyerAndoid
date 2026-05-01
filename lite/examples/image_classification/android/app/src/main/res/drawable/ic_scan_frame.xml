@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Scan target frame — four L-shaped corner brackets rendered as a vector.
+    Viewport is 240×240, brackets are 40 units long and 4 units wide.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Top-left corner -->
+    <path
+        android:fillColor="#2979FF"
+        android:pathData="M0,0 L40,0 L40,4 L4,4 L4,40 L0,40 Z" />
+
+    <!-- Top-right corner -->
+    <path
+        android:fillColor="#2979FF"
+        android:pathData="M240,0 L200,0 L200,4 L236,4 L236,40 L240,40 Z" />
+
+    <!-- Bottom-left corner -->
+    <path
+        android:fillColor="#2979FF"
+        android:pathData="M0,240 L0,200 L4,200 L4,236 L40,236 L40,240 Z" />
+
+    <!-- Bottom-right corner -->
+    <path
+        android:fillColor="#2979FF"
+        android:pathData="M240,240 L200,240 L200,236 L236,236 L236,200 L240,200 Z" />
+
+</vector>

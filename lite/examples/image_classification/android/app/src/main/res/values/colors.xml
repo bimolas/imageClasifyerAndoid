@@ -16,13 +16,28 @@
 -->
 
 <resources>
-    <!-- TF Branding Orange -->
+    <!-- TF Branding Orange (kept for existing code) -->
     <color name="bounding_box_color">#FF6F00</color>
-    <color name="toolbar_background">#EEEEEE</color>
-    <color name="ic_launcher_background">#FFFFFF</color>
-    <color name="bottom_sheet_background">#EEEEEE</color>
-    <color name="bottom_sheet_text_color">@android:color/black</color>
+    <color name="ic_launcher_background">#0D1520</color>
     <color name="icActive">#FFFFFFFF</color>
     <color name="icFocused">#DDFFFFFF</color>
     <color name="icPressed">#AAFFFFFF</color>
+
+    <!-- LENS.AI dark theme palette -->
+    <color name="lensai_bg">#080E18</color>
+    <color name="lensai_surface">#0D1520</color>
+    <color name="lensai_card">#1A2235</color>
+    <color name="lensai_blue_accent">#2979FF</color>
+    <color name="lensai_blue_accent_dark">#1565C0</color>
+    <color name="lensai_text_primary">#FFFFFF</color>
+    <color name="lensai_text_secondary">#8899AA</color>
+    <color name="lensai_text_label">#5A7080</color>
+    <color name="lensai_orange">#FFA726</color>
+    <color name="lensai_chip_border">#3A4A5A</color>
+    <color name="lensai_divider">#1E2C3A</color>
+
+    <!-- Kept for backward compatibility with existing fragment/sheet layouts -->
+    <color name="toolbar_background">#0D1520</color>
+    <color name="bottom_sheet_background">#1A2235</color>
+    <color name="bottom_sheet_text_color">#FFFFFF</color>
 </resources>

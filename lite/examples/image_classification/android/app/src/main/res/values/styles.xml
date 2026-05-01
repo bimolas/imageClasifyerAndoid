@@ -16,11 +16,23 @@
 -->
 <resources>
 
-    <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <!-- Base application theme — dark LENS.AI style -->
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/lensai_bg</item>
+        <item name="colorPrimary">@color/lensai_blue_accent</item>
+        <item name="colorPrimaryDark">@color/lensai_surface</item>
+        <item name="colorAccent">@color/lensai_blue_accent</item>
+        <item name="android:statusBarColor">@color/lensai_surface</item>
     </style>
 
     <style name="BottomSheetSpinnerItemStyle" parent="Widget.AppCompat.Light.DropDownItem.Spinner">
         <item name="android:textSize">@dimen/bottom_sheet_text_size</item>
+    </style>
+
+    <!-- Bottom navigation text appearance -->
+    <style name="BottomNavTextStyle">
+        <item name="android:textSize">10sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.08</item>
     </style>
 </resources>
