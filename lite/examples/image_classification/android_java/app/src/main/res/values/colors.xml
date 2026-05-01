@@ -25,4 +25,9 @@
     <color name="icActive">#FFFFFFFF</color>
     <color name="icFocused">#DDFFFFFF</color>
     <color name="icPressed">#AAFFFFFF</color>
+
+    <!-- Scanner / lens UI colors -->
+    <color name="lens_primary">#1976D2</color>
+    <color name="lens_accent_blue">#2196F3</color>
+    <color name="lens_tag_bg">#E3F2FD</color>
 </resources>
