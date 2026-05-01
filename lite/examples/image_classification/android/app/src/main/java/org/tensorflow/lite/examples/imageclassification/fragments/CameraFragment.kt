@@ -38,6 +38,7 @@ import org.tensorflow.lite.examples.imageclassification.ImageClassifierHelper
 import org.tensorflow.lite.examples.imageclassification.R
 import org.tensorflow.lite.examples.imageclassification.databinding.FragmentCameraBinding
 import org.tensorflow.lite.task.vision.classifier.Classifications
+import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -245,7 +246,12 @@ class CameraFragment : Fragment(), ImageClassifierHelper.ClassifierListener {
                 // Update target name (capitalise first letter of each word)
                 sheet.tvTargetName.text = topCategory.label
                     .split(" ")
-                    .joinToString(" ") { it.replaceFirstChar(Char::titlecase) }
+                    .joinToString(" ") { word ->
+                        word.replaceFirstChar { char ->
+                            if (char.isLowerCase()) char.titlecase(Locale.getDefault())
+                            else char.toString()
+                        }
+                    }
 
                 // Confidence as integer percentage
                 val confidencePct = (topCategory.score * 100).toInt()

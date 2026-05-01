@@ -2,6 +2,6 @@
 <!-- Details button background — dark solid rounded rectangle -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#2A3040" />
+    <solid android:color="@color/lensai_details_btn_bg" />
     <corners android:radius="10dp" />
 </shape>

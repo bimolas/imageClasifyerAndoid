@@ -2,6 +2,6 @@
 <!-- Dark rounded card background for the info panel -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#CC1A2235" />
+    <solid android:color="@color/lensai_card_overlay" />
     <corners android:radius="20dp" />
 </shape>

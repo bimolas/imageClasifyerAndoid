@@ -4,7 +4,7 @@
     android:shape="rectangle">
     <gradient
         android:angle="270"
-        android:endColor="#0D1520"
-        android:startColor="#111D2C"
+        android:endColor="@color/lensai_surface"
+        android:startColor="@color/lensai_appbar_gradient_start"
         android:type="linear" />
 </shape>

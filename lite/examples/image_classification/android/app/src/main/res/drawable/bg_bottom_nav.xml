@@ -2,5 +2,5 @@
 <!-- Bottom navigation bar background -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#0D1520" />
+    <solid android:color="@color/lensai_surface" />
 </shape>
